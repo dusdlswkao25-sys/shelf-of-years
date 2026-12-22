@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Shelf of Years - 나만의 독서 책장</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 글꼴 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 우리가 만든 CSS 연결 -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+
+  <body
+    class="min-h-screen antialiased selection:bg-stone-800 selection:text-white"
+  >
+    <!-- 상단 제목 및 통계 -->
+    <header
+      class="max-w-5xl mx-auto px-6 pt-12 pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200"
+    >
+      <div>
+        <p
+          class="text-xs font-medium tracking-[0.2em] text-stone-400 uppercase mb-1"
+        >
+          Shelf of Years
+        </p>
+        <h1
+          class="text-3xl sm:text-4xl font-serif font-bold text-stone-800 tracking-tight"
+        >
+          나만의 독서 책장
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-6 text-sm text-stone-500">
+        <div class="flex items-baseline gap-1.5">
+          <span>총 완독</span>
+          <strong
+            id="total-books-count"
+            class="text-lg font-semibold text-stone-800"
+            >0</strong
+          >
+          <span>권</span>
+        </div>
+
+        <div class="h-4 w-px bg-stone-300"></div>
+
+        <div class="flex items-baseline gap-1.5">
+          <span>총 페이지</span>
+          <strong
+            id="total-pages-count"
+            class="text-lg font-semibold text-stone-800"
+            >0</strong
+          >
+          <span>p</span>
+        </div>
+      </div>
+    </header>
+
+  </header>
+
+  <!-- 도서 추가 버튼 -->
+  <div class="max-w-5xl mx-auto px-6 pt-8 flex justify-end">
+    <button
+      id="open-add-book-btn"
+      class="px-5 py-2.5 bg-stone-800 text-white rounded-lg text-sm hover:bg-stone-700 transition-colors"
+    >
+      + 도서 추가
+    </button>
+  </div>
+
+    <!-- 책장이 표시되는 영역 -->
+    <main
+      id="bookshelf-container"
+      class="max-w-5xl mx-auto px-6 py-12 space-y-20"
+    ></main>
+
+    <!-- 하단 안내 -->
+    <footer
+      class="max-w-5xl mx-auto px-6 py-10 text-center text-xs text-stone-400"
+    >
+      <p>
+        디지털 독서 책장 시제품 · 책을 클릭하면 상세 정보를 확인할 수 있습니다.
+      </p>
+    </footer>
+
+    <!-- 도서 상세정보 모달 -->
+    <div
+      id="book-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-sm modal-backdrop opacity-0"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden modal-content transform scale-95 opacity-0 relative border border-stone-100"
+      >
+        <button
+          id="close-modal-btn"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center z-10"
+          aria-label="닫기"
+        >
+          ✕
+        </button>
+
+        <div class="flex flex-col sm:flex-row">
+          <div
+            id="modal-cover-bg"
+            class="sm:w-2/5 p-8 flex items-center justify-center min-h-[220px] sm:min-h-[300px]"
+          >
+            <div
+              id="modal-cover-card"
+              class="w-32 h-48 rounded-r-md shadow-xl p-4 flex flex-col justify-between relative overflow-hidden"
+            >
+              <div id="modal-cover-publisher"></div>
+
+              <div>
+                <h3
+                  id="modal-cover-title"
+                  class="font-serif font-bold text-sm mb-1"
+                ></h3>
+                <p id="modal-cover-author" class="text-xs"></p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="sm:w-3/5 p-6 sm:p-8 flex flex-col justify-between bg-white"
+          >
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span id="modal-year-badge"></span>
+                <span id="modal-pages-badge"></span>
+              </div>
+
+              <h2
+                id="modal-title"
+                class="text-xl font-serif font-bold mb-1"
+              ></h2>
+              <p id="modal-author" class="text-sm text-stone-500 mb-4"></p>
+
+              <div
+                class="text-sm text-stone-600 leading-relaxed mb-5 bg-stone-50 p-3.5 rounded-xl"
+              >
+                <p id="modal-review" class="italic"></p>
+              </div>
+            </div>
+
+            <div
+              class="flex items-center justify-between pt-4 border-t border-stone-100 text-xs text-stone-500"
+            >
+              <div id="modal-rating" class="text-amber-500 text-sm"></div>
+              <div id="modal-read-date"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 도서 검색 모달 -->
+    <div
+      id="add-book-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/40 backdrop-blur-sm"
+    >
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 relative">
+        <button
+          id="close-add-book-btn"
+          class="absolute top-4 right-4 text-stone-500 hover:text-stone-800"
+          aria-label="닫기"
+        >
+          ✕
+        </button>
+
+        <h2 class="text-xl font-serif font-bold text-stone-800 mb-2">
+          새로운 책 추가하기
+        </h2>
+        <p class="text-sm text-stone-500 mb-6">
+          책 제목이나 저자 이름으로 검색해 보세요.
+        </p>
+
+        <div class="flex gap-2">
+          <input
+            id="book-search-input"
+            type="text"
+            placeholder="책 제목 또는 저자 입력"
+            class="flex-1 min-w-0 border border-stone-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-stone-500"
+          />
+          <button
+            id="search-book-btn"
+            class="bg-stone-800 text-white rounded-lg px-5 py-3 text-sm hover:bg-stone-700"
+          >
+            검색
+          </button>
+        </div>
+
+        <div
+  id="book-search-results"
+  class="mt-6 space-y-3 max-h-[240px] overflow-y-auto pr-2"
+>
+          <p class="text-sm text-stone-400 text-center py-6">
+            검색어를 입력해 주세요.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 우리가 만든 JavaScript 연결 -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

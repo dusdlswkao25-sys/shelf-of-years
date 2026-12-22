@@ -1,0 +1,119 @@
+/* 전체 배경 및 기본 스타일 */
+body {
+  background-color: #f4f4f1;
+  color: #2c2c2a;
+  overflow-x: hidden;
+}
+
+/* 세로쓰기 책등 텍스트 스타일 */
+.spine-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* 깔끔하고 단순한 책등 기본 스타일 (인위적인 종이 질감 및 입체 효과 제외) */
+.book-spine {
+  position: relative;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  transform-origin: bottom center;
+  cursor: pointer;
+  border-radius: 1px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* 마우스 호버 시 책이 앞으로 살짝 나오는 듯한 효과 */
+.book-spine:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 20px -4px rgba(0, 0, 0, 0.16);
+  z-index: 20;
+}
+
+/* YES24 Open API 실제 책등 이미지(sideCover) 원본 비율 유지 스타일 */
+.book-spine-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+/* 이미지 기반 책등 버튼은 이미지 원본 크기에 맞춤 */
+.book-spine--image {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* 흰색 선반 입체 효과 (윗면 베벨과 정면 두께 강조) */
+.shelf-ledge {
+  height: 20px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fdfdfb 18%,
+    #f6f6f2 62%,
+    #e5e5df 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    0 18px 28px -8px rgba(0, 0, 0, 0.16), 0 6px 10px -2px rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  position: relative;
+  z-index: 10;
+}
+
+/* 선반 아래 벽면에 드리워지는 자연스러운 다층 그림자 */
+.shelf-ledge::before {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0.5%;
+  right: 0.5%;
+  height: 5px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.shelf-ledge::after {
+  content: '';
+  position: absolute;
+  bottom: -22px;
+  left: 1.5%;
+  right: 1.5%;
+  height: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.025) 45%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* 책이 놓이는 선반 내부 공간의 부드러운 스크롤바 (모바일 대응) */
+.books-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.books-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.books-row::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 9999px;
+}
+
+/* 모달 페이드인 애니메이션 */
+.modal-backdrop {
+  transition: opacity 0.25s ease;
+}
+
+.modal-content {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
